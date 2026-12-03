@@ -104,6 +104,9 @@ function draw() {
     if (x - (controlMargin + controlWidth/2) <= size/2) {
         if (Math.abs(p1Controls-y) <= controlHeight/2+size/2) {
             velocityX = -velocityX +1; //adds velocity per hit
+
+            velocityY = velocityY -0.5; //adds velocity per hit TEST
+
             controlTouches += 1
         }
         else {
@@ -116,6 +119,9 @@ function draw() {
     if ((width - controlMargin - controlWidth/2)-x <= size/2) {
         if (Math.abs(p2Controls-y) <= controlHeight/2+size/2) {
             velocityX = -velocityX -1; //adds velocity per hit
+
+            velocityY = velocityY -0.5; //adds velocity per hit TEST
+
             controlTouches += 1
         }
         else {

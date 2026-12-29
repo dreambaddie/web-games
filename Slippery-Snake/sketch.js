@@ -93,6 +93,18 @@ function draw() {
 
     if (moveTimer <= 0) {
         var newPos = p5.Vector.add(snake[snake.length-1],(direction));
+        
+        if (newPos.x > _width) {
+            newPos.x = 0
+        } else if (newPos.x < 0) {
+            newPos.x = floor(_width/bodySize)*bodySize
+        }
+        if (newPos.y > _height) {
+            newPos.y = 0
+        } else if (newPos.y < 0) {
+            newPos.y = floor(_height/bodySize)*bodySize
+        }
+
         snake.push(newPos);
 
         if (newPos.equals(appleSpawn) === false )  {
